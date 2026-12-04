@@ -29,84 +29,37 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 30px 15px;
+            padding: 40px 15px;
             overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Floating Hearts Background */
-        .hearts-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
-        .heart {
-            position: absolute;
-            color: rgba(230, 194, 114, 0.25);
-            font-size: 18px;
-            animation: floatUp 8s infinite linear;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
-            20% { opacity: 0.7; }
-            80% { opacity: 0.7; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
-
-        /* Music Button */
-        .music-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid #d4af37;
-            color: #f3d078;
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-        .music-btn:hover {
-            background: rgba(212, 175, 55, 0.2);
-            transform: scale(1.05);
         }
 
         /* Main Content */
         .content {
-            position: relative;
-            z-index: 2;
-            max-width: 750px;
+            max-width: 780px;
             width: 100%;
+            z-index: 2;
         }
         .subtitle {
             letter-spacing: 5px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #e6c272;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         h1 {
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            font-size: clamp(3.8rem, 9vw, 6rem);
             color: #f3d078;
             font-weight: 400;
             line-height: 1.1;
-            text-shadow: 0 4px 20px rgba(243, 208, 120, 0.3);
-            margin-bottom: 10px;
+            text-shadow: 0 4px 25px rgba(243, 208, 120, 0.35);
+            margin-bottom: 12px;
         }
         .couple-names {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-size: clamp(1.5rem, 4.5vw, 2.4rem);
             color: #ffffff;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .couple-names span {
             color: #f3d078;
@@ -115,117 +68,121 @@
         }
         .date-text {
             letter-spacing: 4px;
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: #e0c3c8;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
+        }
+
+        /* Hidden Checkbox Trigger - 100% Guaranteed Click */
+        #toggle-surprise {
+            display: none;
         }
 
         /* Stylish Golden Button */
         .reveal-btn {
+            display: inline-block;
             background: linear-gradient(135deg, #f3d078 0%, #c59b27 100%);
             color: #240811;
-            border: none;
-            padding: 15px 36px;
-            font-size: 1.05rem;
+            padding: 16px 38px;
+            font-size: 1.1rem;
             font-weight: 600;
-            font-family: 'Poppins', sans-serif;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 25px rgba(243, 208, 120, 0.45);
+            box-shadow: 0 0 25px rgba(243, 208, 120, 0.5);
             transition: all 0.35s ease;
             letter-spacing: 1px;
+            user-select: none;
         }
         .reveal-btn:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 35px rgba(243, 208, 120, 0.75);
+            box-shadow: 0 0 38px rgba(243, 208, 120, 0.8);
         }
 
-        /* Hidden Surprise Section */
-        #surprise-box {
+        /* Hide Button After Click */
+        #toggle-surprise:checked ~ .reveal-btn {
             display: none;
-            margin-top: 35px;
         }
+
+        /* Surprise Section (Hidden Initially) */
+        .surprise-box {
+            display: none;
+            margin-top: 25px;
+            animation: revealAnim 0.9s ease forwards;
+        }
+        #toggle-surprise:checked ~ .surprise-box {
+            display: block;
+        }
+
+        @keyframes revealAnim {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .photos-wrapper {
             display: flex;
             justify-content: center;
-            gap: 25px;
+            gap: 28px;
             flex-wrap: wrap;
             margin-bottom: 30px;
         }
         .photo-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.06);
             border: 1.5px solid #d4af37;
-            border-radius: 16px;
-            padding: 12px;
-            width: 280px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            opacity: 0;
-            transform: translateY(30px) scale(0.95);
-            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .photo-card.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+            border-radius: 18px;
+            padding: 14px;
+            width: 300px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
         .photo-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.3);
         }
         .photo-card img {
             width: 100%;
-            height: 330px;
+            height: 350px;
             object-fit: cover;
             object-position: top;
-            border-radius: 10px;
+            border-radius: 12px;
             display: block;
         }
         .photo-caption {
             font-family: 'Playfair Display', serif;
             color: #f3d078;
-            font-size: 1.15rem;
-            margin-top: 12px;
+            font-size: 1.25rem;
+            margin-top: 14px;
             letter-spacing: 1px;
         }
 
         /* Message Card */
         .message-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 16px;
-            padding: 25px;
-            max-width: 600px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 18px;
+            padding: 28px;
+            max-width: 630px;
             margin: 0 auto;
             backdrop-filter: blur(6px);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 1s ease 0.5s;
-        }
-        .message-card.show {
-            opacity: 1;
-            transform: translateY(0);
         }
         .message-card p {
             color: #f5e6e8;
-            font-size: 1.02rem;
-            line-height: 1.75;
+            font-size: 1.05rem;
+            line-height: 1.8;
             font-weight: 300;
         }
         .message-card strong {
             color: #f3d078;
-            font-weight: 500;
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
-
-    <!-- Floating Hearts -->
-    <div class="hearts-bg" id="hearts-bg"></div>
-
-    <!-- Romantic Background Music -->
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
-    <audio id="bgMusic" loop>
-        <source src="https://pixabay.com" type="audio/mpeg">
-    </audio>
 
     <div class="content">
         <div class="subtitle">✦ A Celebration of Love ✦</div>
@@ -233,23 +190,24 @@
         <div class="couple-names">Md Nadeem <span>&amp;</span> Jannati Khatoon</div>
         <div class="date-text">05 DECEMBER 2026</div>
 
-        <!-- Stylish Button Below Date -->
-        <button class="reveal-btn" id="openBtn" onclick="openSurprise()">✨ Open Your Surprise ✨</button>
+        <!-- Button Trigger -->
+        <input type="checkbox" id="toggle-surprise">
+        <label for="toggle-surprise" class="reveal-btn">✨ Open Your Surprise ✨</label>
 
-        <!-- Photos & Message (Opens on Button Click) -->
-        <div id="surprise-box">
+        <!-- Photos & Message -->
+        <div class="surprise-box">
             <div class="photos-wrapper">
-                <div class="photo-card" id="card1">
+                <div class="photo-card">
                     <img src="photo1.jpg.jpeg" alt="Md Nadeem">
                     <div class="photo-caption">Md Nadeem</div>
                 </div>
-                <div class="photo-card" id="card2">
+                <div class="photo-card">
                     <img src="photo2.jpg.jpeg" alt="Jannati Khatoon">
                     <div class="photo-caption">Jannati Khatoon</div>
                 </div>
             </div>
 
-            <div class="message-card" id="msgCard">
+            <div class="message-card">
                 <p>
                     <strong>Md Nadeem</strong> aur <strong>Jannati Khatoon</strong>, aap dono ki jodi hamesha aise hi hasti-muskurati rahe. 
                     Allah aap dono ke rishte mein hamesha barkat, mohabbat aur khushiyan banaye rakhe. 
@@ -261,32 +219,5 @@
         </div>
     </div>
 
-    <script>
-        // Floating Hearts Generator
-        const heartsContainer = document.getElementById('hearts-bg');
-        const symbols = ['♡', '✦', '♥'];
-        for (let i = 0; i < 18; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
-            heart.style.animationDelay = (Math.random() * 5) + 's';
-            heartsContainer.appendChild(heart);
-        }
-
-        // Open Surprise Animation
-        function openSurprise() {
-            const btn = document.getElementById('openBtn');
-            const box = document.getElementById('surprise-box');
-            
-            btn.style.display = 'none';
-            box.style.display = 'block';
-
-            // Auto-play music on click (if allowed by browser)
-            const music = document.getElementById('bgMusic');
-            const musicBtn = document.getElementById('musicBtn');
-            music.play().then(() => {
-                musicBtn.innerText = '⏸ Pause Music';
-            }).catch(() => {});
-
+</body>
+</html>
