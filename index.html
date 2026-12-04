@@ -196,6 +196,34 @@
         .sms-card {
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(243, 208, 120, 0.12);
         }
+                /* --- MOBILE SCREEN WIDTH & SIZE UPGRADE --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 10px;
+            }
+            .photo-stack {
+                width: 92vw;
+                max-width: 390px;
+            }
+            @keyframes openStack {
+                to { height: 500px; opacity: 1; margin-bottom: 25px; }
+            }
+            .stack-card {
+                padding: 12px;
+            }
+            .stack-card img {
+                height: 410px;
+            }
+            .sms-card {
+                width: 94vw;
+                padding: 22px 18px;
+            }
+            .sms-card p {
+                font-size: 1.08rem;
+                line-height: 1.75;
+            }
+        }
+
 
     </style>
 </head>
