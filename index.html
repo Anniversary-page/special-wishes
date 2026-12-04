@@ -131,6 +131,8 @@
         .chk-box:checked ~ .surprise-box .p7 { z-index: 7; animation: land3 1s cubic-bezier(0.22, 1, 0.36, 1) 12.7s forwards; }
         .chk-box:checked ~ .surprise-box .p8 { z-index: 8; animation: land5 1s cubic-bezier(0.22, 1, 0.36, 1) 14.4s forwards; }
          .chk-box:checked ~ .surprise-box .p9{ z-index: 9; animation: land5 1s cubic-bezier(0.22, 1, 0.36, 1) 16.4s forwards; }
+        .chk-box:checked ~ .surprise-box .p10 { z-index: 10; animation: land5 1s cubic-bezier(0.22, 1, 0.36, 1) 17.8s forwards; }
+
 
 
         @keyframes land1 { 0% { opacity: 0; transform: scale(0.2) rotate(-360deg); } 100% { opacity: 1; transform: scale(1) rotate(-4deg); } }
@@ -234,6 +236,8 @@
         @media (max-width: 600px) {
             .stack-card video { height: 410px; }
         }
+                .stack-card::after { pointer-events: none; }
+
 
 
 
