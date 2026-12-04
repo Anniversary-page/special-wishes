@@ -237,6 +237,23 @@
         }
 
         .stack-card::after { pointer-events: none; }
+                /* Har Screen Par Photo & Video Frame Bada Rakhne Ke Liye */
+        .photo-stack {
+            width: 92vw !important;
+            max-width: 480px !important;
+        }
+        @keyframes openStack {
+            to { height: 600px !important; opacity: 1; margin-bottom: 25px; }
+        }
+        .stack-card img,
+        .stack-card video {
+            height: 500px !important;
+        }
+        .sms-card {
+            width: 92vw !important;
+            max-width: 680px !important;
+        }
+
     </style>
 
 </head>
@@ -321,9 +338,10 @@
                     <div class="photo-caption">Memory 9 💖</div>
                 </div>
                 <div class="stack-card p10">
-                    <video src="video1.mp4" autoplay loop muted playsinline controls></video>
+                    <video src="video1.mp4" autoplay loop playsinline controls></video>
                     <div class="photo-caption">Special Video for you ✨💖</div>
                 </div>
+
 
                
             </div>
