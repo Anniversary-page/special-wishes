@@ -3,137 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ Happy Anniversary Md Nadeem & Jannati Khatoon! ❤️</title>
+    <title>Happy Anniversary — Md Nadeem & Jannati Khatoon</title>
     
-    <!-- WhatsApp aur Social Media Preview ke liye -->
-    <meta property="og:title" content="❤️ Happy Anniversary Md Nadeem & Jannati Khatoon! ❤️">
-    <meta property="og:description" content="05/12/2026 - Ek khaas anniversary surprise aap dono ke liye...">
-    <meta property="og:image" content="photo1.jpg.jpeg>
+    <!-- WhatsApp Preview ke liye -->
+    <meta property="og:title" content="✨ Happy Anniversary Md Nadeem & Jannati Khatoon ✨">
+    <meta property="og:description" content="05 December 2026 - A Celebration of Love">
+    <meta property="og:image" content="photo1.jpg.jpeg">
+
+    <!-- Royal Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
 
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            min-height: 100vh;
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+        }
+        body {
+            background: radial-gradient(circle at top, #4a1525 0%, #240811 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 20px;
-            color: #333;
+            padding: 30px 15px;
+            overflow-x: hidden;
+            position: relative;
         }
-        .container {
-            background: rgba(255, 255, 255, 0.94);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            max-width: 480px;
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
         }
-        h1 {
-            color: #d6336c;
-            font-size: 2.1rem;
-            margin-bottom: 8px;
+        .heart {
+            position: absolute;
+            color: rgba(230, 194, 114, 0.25);
+            font-size: 18px;
+            animation: floatUp 8s infinite linear;
         }
-        h2 {
-            color: #444;
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-top: 0;
-            margin-bottom: 12px;
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
-        .date-badge {
-            display: inline-block;
-            background-color: #ffe3ec;
-            color: #d6336c;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 22px;
-            border: 1px solid #faa2c1;
-        }
-        button {
-            background-color: #d6336c;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            font-size: 1.1rem;
-            border-radius: 50px;
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #d4af37;
+            color: #f3d078;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
             cursor: pointer;
-            transition: transform 0.2s, background-color 0.2s;
-            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.4);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            z-index: 10;
         }
-        button:hover {
-            background-color: #b82557;
+        .music-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
             transform: scale(1.05);
         }
-        #surprise {
-            display: none;
-            margin-top: 25px;
-            animation: fadeIn 1s ease-in-out;
-        }
-        .photo-gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 18px;
-        }
-        img {
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
             width: 100%;
-            max-height: 360px;
-            object-fit: cover;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
-        p {
+        .subtitle {
+            letter-spacing: 5px;
+            font-size: 0.85rem;
+            color: #e6c272;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            color: #f3d078;
+            font-weight: 400;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(243, 208, 120, 0.3);
+            margin-bottom: 10px;
+        }
+        .couple-names {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .couple-names span {
+            color: #f3d078;
+            font-style: italic;
+            margin: 0 8px;
+        }
+        .date-text {
+            letter-spacing: 4px;
+            font-size: 0.95rem;
+            color: #e0c3c8;
+            margin-bottom: 30px;
+        }
+
+        /* Stylish Golden Button */
+        .reveal-btn {
+            background: linear-gradient(135deg, #f3d078 0%, #c59b27 100%);
+            color: #240811;
+            border: none;
+            padding: 15px 36px;
             font-size: 1.05rem;
-            line-height: 1.65;
-            color: #444;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(243, 208, 120, 0.45);
+            transition: all 0.35s ease;
+            letter-spacing: 1px;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+        .reveal-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 35px rgba(243, 208, 120, 0.75);
+        }
+
+        /* Hidden Surprise Section */
+        #surprise-box {
+            display: none;
+            margin-top: 35px;
+        }
+        .photos-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .photo-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid #d4af37;
+            border-radius: 16px;
+            padding: 12px;
+            width: 280px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .photo-card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .photo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            display: block;
+        }
+        .photo-caption {
+            font-family: 'Playfair Display', serif;
+            color: #f3d078;
+            font-size: 1.15rem;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Message Card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+        .message-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .message-card p {
+            color: #f5e6e8;
+            font-size: 1.02rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+        .message-card strong {
+            color: #f3d078;
+            font-weight: 500;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>❤️ Happy Anniversary! ❤️</h1>
-        <h2>Md Nadeem & Jannati Khatoon</h2>
-        <div class="date-badge">📅 05 / 12 / 2026</div>
-        <br>
-        
-        <button id="revealBtn" onclick="showSurprise()">Click for a Surprise 🎁</button>
+    <!-- Floating Hearts -->
+    <div class="hearts-bg" id="hearts-bg"></div>
 
-        <div id="surprise">
-            <div class="photo-gallery">
-                <!-- Pehli photo ka naam -->
-                <img src="photo1.jpg.jpeg" alt="Md Nadeem and Jannati Khatoon Photo 1">
-                <!-- Doosri photo ka naam -->
-                <img src="photo2.jpg.jpeg" alt="Md Nadeem and Jannati Khatoon Photo 2">
+    <!-- Romantic Background Music -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+    <audio id="bgMusic" loop>
+        <source src="https://pixabay.com" type="audio/mpeg">
+    </audio>
+
+    <div class="content">
+        <div class="subtitle">✦ A Celebration of Love ✦</div>
+        <h1>Happy Anniversary</h1>
+        <div class="couple-names">Md Nadeem <span>&amp;</span> Jannati Khatoon</div>
+        <div class="date-text">05 DECEMBER 2026</div>
+
+        <!-- Stylish Button Below Date -->
+        <button class="reveal-btn" id="openBtn" onclick="openSurprise()">✨ Open Your Surprise ✨</button>
+
+        <!-- Photos & Message (Opens on Button Click) -->
+        <div id="surprise-box">
+            <div class="photos-wrapper">
+                <div class="photo-card" id="card1">
+                    <img src="photo1.jpg.jpeg" alt="Md Nadeem">
+                    <div class="photo-caption">Md Nadeem</div>
+                </div>
+                <div class="photo-card" id="card2">
+                    <img src="photo2.jpg.jpeg" alt="Jannati Khatoon">
+                    <div class="photo-caption">Jannati Khatoon</div>
+                </div>
             </div>
-            
-            <!-- Unke baare mein message -->
-            <p>
-                <strong>Md Nadeem</strong> aur <strong>Jannati Khatoon</strong>, aap dono ki jodi hamesha aise hi hasti-muskurati rahe. 
-                Allah aap dono ke rishte mein hamesha barkat, mohabbat aur khushiyan banaye rakhe. 
-                Saath bitaye har pal mein pyaar aur sukoon badhta rahe. 
-                Wishing you a lifetime of love and togetherness! ✨💖
-            </p>
+
+            <div class="message-card" id="msgCard">
+                <p>
+                    <strong>Md Nadeem</strong> aur <strong>Jannati Khatoon</strong>, aap dono ki jodi hamesha aise hi hasti-muskurati rahe. 
+                    Allah aap dono ke rishte mein hamesha barkat, mohabbat aur khushiyan banaye rakhe. 
+                    Saath bitaye har pal mein pyaar aur sukoon badhta rahe. 
+                    <br><br>
+                    <em>Wishing you a lifetime of love and togetherness!</em> ✨💖
+                </p>
+            </div>
         </div>
     </div>
 
     <script>
-        function showSurprise() {
-            document.getElementById('surprise').style.display = 'block';
-            document.getElementById('revealBtn').style.display = 'none';
+        // Floating Hearts Generator
+        const heartsContainer = document.getElementById('hearts-bg');
+        const symbols = ['♡', '✦', '♥'];
+        for (let i = 0; i < 18; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            heartsContainer.appendChild(heart);
         }
-    </script>
 
-</body>
-</html>
+        // Open Surprise Animation
+        function openSurprise() {
+            const btn = document.getElementById('openBtn');
+            const box = document.getElementById('surprise-box');
+            
+            btn.style.display = 'none';
+            box.style.display = 'block';
+
+            // Auto-play music on click (if allowed by browser)
+            const music = document.getElementById('bgMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            music.play().then(() => {
+                musicBtn.innerText = '⏸ Pause Music';
+            }).catch(() => {});
 
