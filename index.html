@@ -9,11 +9,7 @@
     <meta property="og:image" content="photo1.jpg.jpeg">
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background: radial-gradient(circle at top, #4a1525 0%, #240811 100%);
             color: #fff;
@@ -29,57 +25,36 @@
             position: relative;
         }
         .bg-effects {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 1;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden; z-index: 1;
         }
         .fall {
-            position: absolute;
-            top: -50px;
-            font-size: 22px;
-            animation: fallDown linear infinite;
-            opacity: 0.9;
+            position: absolute; top: -50px; font-size: 22px;
+            animation: fallDown linear infinite; opacity: 0.9;
         }
         @keyframes fallDown {
             0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
             100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
         }
-        .f1 { left: 6%; animation-duration: 6s; animation-delay: 0s; }
-        .f2 { left: 16%; animation-duration: 8s; animation-delay: 1.5s; font-size: 18px; }
-        .f3 { left: 28%; animation-duration: 7s; animation-delay: 3s; }
-        .f4 { left: 42%; animation-duration: 9s; animation-delay: 0.5s; font-size: 24px; }
-        .f5 { left: 55%; animation-duration: 6.5s; animation-delay: 2s; }
-        .f6 { left: 68%; animation-duration: 8.5s; animation-delay: 4s; font-size: 19px; }
-        .f7 { left: 80%; animation-duration: 7.5s; animation-delay: 1s; }
-        .f8 { left: 92%; animation-duration: 6.8s; animation-delay: 2.5s; }
+        .f1 { left: 6%; animation-duration: 6s; }
+        .f2 { left: 18%; animation-duration: 8s; animation-delay: 1.5s; font-size: 18px; }
+        .f3 { left: 32%; animation-duration: 7s; animation-delay: 3s; }
+        .f4 { left: 48%; animation-duration: 9s; animation-delay: 0.5s; font-size: 24px; }
+        .f5 { left: 64%; animation-duration: 6.5s; animation-delay: 2s; }
+        .f6 { left: 78%; animation-duration: 8.5s; animation-delay: 4s; font-size: 19px; }
+        .f7 { left: 90%; animation-duration: 7.5s; animation-delay: 1s; }
 
         .firework {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
             animation: boom 2.4s infinite ease-out;
         }
         @keyframes boom {
-            0% {
-                transform: scale(0.1);
-                opacity: 1;
-                box-shadow: 0 0 #ffbe0b, 0 0 #ff006e, 0 0 #00f5d4, 0 0 #f3d078, 0 0 #fb5607, 0 0 #ff4d6d, 0 0 #ffffff, 0 0 #ffd166;
-            }
+            0% { transform: scale(0.1); opacity: 1; box-shadow: 0 0 #ffbe0b, 0 0 #ff006e, 0 0 #00f5d4, 0 0 #f3d078, 0 0 #fb5607, 0 0 #ff4d6d; }
             70% { opacity: 1; }
             100% {
-                transform: scale(1.2);
-                opacity: 0;
-                box-shadow:
-                    0 -75px 2px #ffbe0b, 55px -55px 2px #ff006e, 75px 0 2px #00f5d4, 55px 55px 2px #f3d078,
-                    0 75px 2px #fb5607, -55px 55px 2px #ff4d6d, -75px 0 2px #ffffff, -55px -55px 2px #ffd166,
-                    30px -68px 2px #ffbe0b, 68px -30px 2px #f3d078, 68px 30px 2px #ff006e, 30px 68px 2px #00f5d4,
-                    -30px 68px 2px #fb5607, -68px 30px 2px #ffffff, -68px -30px 2px #ff4d6d, -30px -68px 2px #ffd166;
+                transform: scale(1.2); opacity: 0;
+                box-shadow: 0 -75px 2px #ffbe0b, 55px -55px 2px #ff006e, 75px 0 2px #00f5d4, 55px 55px 2px #f3d078,
+                            0 75px 2px #fb5607, -55px 55px 2px #ff4d6d, -75px 0 2px #ffffff, -55px -55px 2px #ffd166;
             }
         }
         .fw1 { top: 18%; left: 18%; animation-delay: 0s; }
@@ -88,161 +63,85 @@
         .fw4 { top: 45%; left: 12%; animation-delay: 1.2s; }
         .fw5 { top: 42%; left: 88%; animation-delay: 2s; }
 
-        .content {
-            max-width: 780px;
-            width: 100%;
-            position: relative;
-            z-index: 5;
-        }
-        .subtitle {
-            letter-spacing: 5px;
-            font-size: 0.9rem;
-            color: #e6c272;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(3.8rem, 9vw, 6rem);
-            color: #f3d078;
-            font-weight: 400;
-            line-height: 1.1;
-            text-shadow: 0 4px 25px rgba(243, 208, 120, 0.45);
-            margin-bottom: 12px;
-        }
-        .couple-names {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.5rem, 4.5vw, 2.4rem);
-            color: #ffffff;
-            margin-bottom: 14px;
-        }
-        .couple-names span {
-            color: #f3d078;
-            font-style: italic;
-            margin: 0 8px;
-        }
-        .date-text {
-            letter-spacing: 4px;
-            font-size: 1rem;
-            color: #e0c3c8;
-            margin-bottom: 35px;
-        }
+        .content { max-width: 780px; width: 100%; position: relative; z-index: 5; }
+        .subtitle { letter-spacing: 5px; font-size: 0.9rem; color: #e6c272; text-transform: uppercase; margin-bottom: 12px; }
+        h1 { font-family: 'Great Vibes', cursive; font-size: clamp(3.8rem, 9vw, 6rem); color: #f3d078; font-weight: 400; line-height: 1.1; text-shadow: 0 4px 25px rgba(243, 208, 120, 0.45); margin-bottom: 12px; }
+        .couple-names { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4.5vw, 2.4rem); color: #ffffff; margin-bottom: 14px; }
+        .couple-names span { color: #f3d078; font-style: italic; margin: 0 8px; }
+        .date-text { letter-spacing: 4px; font-size: 1rem; color: #e0c3c8; margin-bottom: 35px; }
 
-        .chk-box {
-            display: none;
-        }
+        .chk-box { display: none; }
         .reveal-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #f3d078 0%, #c59b27 100%);
-            color: #240811;
-            padding: 16px 38px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 25px rgba(243, 208, 120, 0.55);
-            transition: all 0.35s ease;
-            letter-spacing: 1px;
-            user-select: none;
+            display: inline-block; background: linear-gradient(135deg, #f3d078 0%, #c59b27 100%);
+            color: #240811; padding: 16px 38px; font-size: 1.1rem; font-weight: 600;
+            border-radius: 50px; cursor: pointer; box-shadow: 0 0 25px rgba(243, 208, 120, 0.55);
+            transition: all 0.35s ease; letter-spacing: 1px; user-select: none;
         }
-        .reveal-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 40px rgba(243, 208, 120, 0.9);
-        }
-        .chk-box:checked ~ .reveal-btn {
-            display: none;
-        }
+        .reveal-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 40px rgba(243, 208, 120, 0.9); }
+        .chk-box:checked ~ .reveal-btn { display: none; }
 
-        .surprise-box {
-            display: none;
-            margin-top: 15px;
-        }
-        .chk-box:checked ~ .surprise-box {
-            display: block;
-        }
+        .surprise-box { display: none; margin-top: 25px; }
+        .chk-box:checked ~ .surprise-box { display: block; }
+        .chk-box:checked ~ .surprise-box .sms-card { animation: spinIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        .chk-box:checked ~ .surprise-box .sms-card {
-            animation: spinIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .photos-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 28px;
-            flex-wrap: wrap;
-            max-height: 0;
+        /* Ek Ke Upar Ek Aane Wala Photo Stack */
+        .photo-stack {
+            position: relative;
+            width: 310px;
+            height: 0;
+            margin: 0 auto;
             opacity: 0;
-            overflow: hidden;
-            margin-bottom: 0;
         }
-        .chk-box:checked ~ .surprise-box .photos-wrapper {
-            animation: expandSpace 0.8s ease 2.2s forwards;
+        .chk-box:checked ~ .surprise-box .photo-stack {
+            animation: openStack 0.8s ease 2.2s forwards;
         }
-        .chk-box:checked ~ .surprise-box .photo-card {
-            opacity: 0;
-            animation: spinIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.3s forwards;
+        @keyframes openStack {
+            to { height: 430px; opacity: 1; margin-bottom: 30px; }
         }
 
-        @keyframes expandSpace {
-            to {
-                max-height: 1200px;
-                opacity: 1;
-                margin-bottom: 30px;
-                overflow: visible;
-            }
-        }
-        @keyframes spinIn {
-            0% { opacity: 0; transform: scale(0.15) rotate(-360deg); }
-            75% { opacity: 1; transform: scale(1.05) rotate(8deg); }
-            100% { opacity: 1; transform: scale(1) rotate(0deg); }
-        }
-
-        .photo-card {
-            background: rgba(36, 8, 17, 0.78);
-            border: 1.5px solid #d4af37;
+        .stack-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(36, 8, 17, 0.92);
+            border: 2px solid #d4af37;
             border-radius: 18px;
             padding: 14px;
-            width: 500px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75);
+            opacity: 0;
         }
-        .photo-card img {
+        .stack-card img {
             width: 100%;
-            height: 350px;
+            height: 340px;
             object-fit: cover;
             object-position: top;
             border-radius: 12px;
             display: block;
         }
-        .photo-caption {
-            font-family: 'Playfair Display', serif;
-            color: #f3d078;
-            font-size: 1.25rem;
-            margin-top: 14px;
-            letter-spacing: 1px;
-        }
+        .photo-caption { font-family: 'Playfair Display', serif; color: #f3d078; font-size: 1.2rem; margin-top: 12px; }
+
+        /* Har Photo Ek Ke Baad Ek Upar Aayegi */
+        .chk-box:checked ~ .surprise-box .p1 { z-index: 1; animation: land1 1s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards; }
+        .chk-box:checked ~ .surprise-box .p2 { z-index: 2; animation: land2 1s cubic-bezier(0.22, 1, 0.36, 1) 4.2s forwards; }
+        .chk-box:checked ~ .surprise-box .p3 { z-index: 3; animation: land3 1s cubic-bezier(0.22, 1, 0.36, 1) 5.9s forwards; }
+        .chk-box:checked ~ .surprise-box .p4 { z-index: 4; animation: land4 1s cubic-bezier(0.22, 1, 0.36, 1) 7.6s forwards; }
+        .chk-box:checked ~ .surprise-box .p5 { z-index: 5; animation: land5 1s cubic-bezier(0.22, 1, 0.36, 1) 9.3s forwards; }
+
+        @keyframes land1 { 0% { opacity: 0; transform: scale(0.2) rotate(-360deg); } 100% { opacity: 1; transform: scale(1) rotate(-4deg); } }
+        @keyframes land2 { 0% { opacity: 0; transform: scale(0.2) rotate(360deg); } 100% { opacity: 1; transform: scale(1) rotate(3deg); } }
+        @keyframes land3 { 0% { opacity: 0; transform: scale(0.2) rotate(-360deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+        @keyframes land4 { 0% { opacity: 0; transform: scale(0.2) rotate(360deg); } 100% { opacity: 1; transform: scale(1) rotate(4deg); } }
+        @keyframes land5 { 0% { opacity: 0; transform: scale(0.2) rotate(-360deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+        @keyframes spinIn { 0% { opacity: 0; transform: scale(0.15) rotate(-360deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
 
         .sms-card {
-            display: block;
-            background: rgba(36, 8, 17, 0.82);
-            border: 1.5px solid rgba(212, 175, 55, 0.6);
-            border-radius: 18px;
-            padding: 28px;
-            max-width: 630px;
-            margin: 0 auto;
-            backdrop-filter: blur(8px);
+            display: block; background: rgba(36, 8, 17, 0.85); border: 1.5px solid rgba(212, 175, 55, 0.6);
+            border-radius: 18px; padding: 28px; max-width: 630px; margin: 0 auto; backdrop-filter: blur(8px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
-        .sms-card p {
-            color: #f5e6e8;
-            font-size: 1.05rem;
-            line-height: 1.8;
-            font-weight: 400;
-        }
-        .sms-card strong {
-            color: #f3d078;
-            font-weight: 800;
-        }
+        .sms-card p { color: #f5e6e8; font-size: 1.05rem; line-height: 1.8; font-weight: 300; }
+        .sms-card strong { color: #f3d078; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -255,16 +154,6 @@
         <div class="fall f5">🌺</div>
         <div class="fall f6">💕</div>
         <div class="fall f7">🌷</div>
-        <div class="fall f8">❤️</div>
-        <div class="fall f5">🌺</div>
-        <div class="fall f6">💕</div>
-        <div class="fall f7">🌷</div>
-        <div class="fall f8">❤️</div>
-        <div class="firework fw1"></div>
-        <div class="firework fw2"></div>
-        <div class="firework fw3"></div>
-        <div class="firework fw4"></div>
-        <div class="firework fw5"></div>
         <div class="firework fw1"></div>
         <div class="firework fw2"></div>
         <div class="firework fw3"></div>
@@ -277,30 +166,36 @@
         <h1>Happy Anniversary</h1>
         <div class="couple-names">Md Nadeem <span>&amp;</span> Jannati Khatoon</div>
         <div class="date-text">05 DECEMBER 2026</div>
+
         <input type="checkbox" id="btnToggle" class="chk-box" />
         <label for="btnToggle" class="reveal-btn">✨ Open Your Surprise ✨</label>
 
         <section class="surprise-box">
-            <div class="photos-wrapper">
-                <div class="photo-card">
-                    <em class="couple-names">World must beautiful couple</em> ✨💖
-                    <img src="photo1.jpg.jpeg" alt="Md Nadeem" />
-                    <div class="photo-caption">Md Nadeem</div>
+             <em class="couple-names">World the must Beautiful couple</em> ✨💖
+            <!-- Ek ke upar ek aane wali 5 photos -->
+            <div class="photo-stack">
+                <div class="stack-card p1">
+                    <img src="photo1.jpg.jpeg" alt="Memory 1" />
+                    <div class="photo-caption">Memory 1 ✨</div>
                 </div>
-                <div class="photo-card">
-                    <img src="photo2.jpg.jpeg" alt="Jannati Khatoon" />
-                    <div class="photo-caption">Jannati Khatoon</div>
+                <div class="stack-card p2">
+                    <img src="photo2.jpg.jpeg" alt="Memory 2" />
+                    <div class="photo-caption">Memory 2 💖</div>
                 </div>
+                <div class="stack-card p3">
+                    <img src="photo3.jpg.jpeg" alt="Memory 3" />
+                    <div class="photo-caption">Memory 3 🌹</div>
+                </div>
+               
             </div>
 
             <article class="sms-card">
                 <p>
-                 
                     <strong>Md Nadeem</strong> aur <strong>Jannati Khatoon</strong>, aap dono ki jodi hamesha aise hi hasti-muskurati rahe. 
-                    Allah aap dono ke rishte mein hamesha mohabbat aur khushiyan banaye rakhe. 
+                    Allah aap dono ke rishte mein hamesha barkat, mohabbat aur khushiyan banaye rakhe. 
                     Saath bitaye har pal mein pyaar aur sukoon badhta rahe. 
                     <br /><br />
-                     <strong><em>Wishing you a lifetime of love and togetherness!</em> ✨💖 </strong>
+                    <em>Wishing you a lifetime of love and togetherness!</em> ✨💖
                 </p>
             </article>
         </section>
@@ -308,4 +203,3 @@
 
 </body>
 </html>
-
