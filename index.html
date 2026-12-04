@@ -285,10 +285,23 @@
         </section>
     </main>
 
+      <!-- Hidden MP4 Background Music -->
+    <video id="bgMusic" src="music.mp4" loop playsinline style="display:none;"></video>
+
     <script>
         document.getElementById('btnToggle').addEventListener('change', function() {
             if (this.checked) {
+                const bgm = document.getElementById('bgMusic');
+                if (bgm) {
+                    bgm.currentTime = 0;
+                    bgm.play().catch(function() {});
+                }
+
+                // 17.8 second baad background music rukega aur 10th card ka video chalega
                 setTimeout(function() {
+                    if (bgm) {
+                        bgm.pause();
+                    }
                     const vid = document.getElementById('annivVideo');
                     if (vid) {
                         vid.currentTime = 0;
@@ -298,6 +311,7 @@
             }
         });
     </script>
+
 
 </body>
 </html>
