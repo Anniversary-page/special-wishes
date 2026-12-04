@@ -223,6 +223,18 @@
                 line-height: 1.75;
             }
         }
+                /* Video Frame Styling */
+        .stack-card video {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .stack-card video { height: 410px; }
+        }
+
 
 
     </style>
@@ -307,6 +319,11 @@
                     <img src="photo9.jpg.jpeg" alt="Memory 89" />
                     <div class="photo-caption">Memory 9 💖</div>
                 </div>
+                <div class="stack-card p10">
+                    <video src="video1.mp4" autoplay loop muted playsinline controls></video>
+                    <div class="photo-caption">Special Video for you ✨💖</div>
+                </div>
+
                
             </div>
 
